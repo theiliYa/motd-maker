@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTD Maker — Minecraft Server Message Editor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>MOTD Maker</h1>
+      <p class="hint">Write a two-line Minecraft server message with color codes and preview it like the server list.</p>
+    </header>
+
+    <section class="editor" aria-label="Message editor">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <span class="toolbar-label">Color</span>
+          <div class="swatches" role="group" aria-label="Text colors">
+            <button type="button" class="swatch" data-code="0" style="--swatch:#000000" title="Black (&amp;0)" aria-label="Black"></button>
+            <button type="button" class="swatch" data-code="1" style="--swatch:#0000aa" title="Dark blue (&amp;1)" aria-label="Dark blue"></button>
+            <button type="button" class="swatch" data-code="2" style="--swatch:#00aa00" title="Dark green (&amp;2)" aria-label="Dark green"></button>
+            <button type="button" class="swatch" data-code="3" style="--swatch:#00aaaa" title="Dark aqua (&amp;3)" aria-label="Dark aqua"></button>
+            <button type="button" class="swatch" data-code="4" style="--swatch:#aa0000" title="Dark red (&amp;4)" aria-label="Dark red"></button>
+            <button type="button" class="swatch" data-code="5" style="--swatch:#aa00aa" title="Dark purple (&amp;5)" aria-label="Dark purple"></button>
+            <button type="button" class="swatch" data-code="6" style="--swatch:#ffaa00" title="Gold (&amp;6)" aria-label="Gold"></button>
+            <button type="button" class="swatch" data-code="7" style="--swatch:#aaaaaa" title="Gray (&amp;7)" aria-label="Gray"></button>
+            <button type="button" class="swatch" data-code="8" style="--swatch:#555555" title="Dark gray (&amp;8)" aria-label="Dark gray"></button>
+            <button type="button" class="swatch" data-code="9" style="--swatch:#5555ff" title="Blue (&amp;9)" aria-label="Blue"></button>
+            <button type="button" class="swatch" data-code="a" style="--swatch:#55ff55" title="Green (&amp;a)" aria-label="Green"></button>
+            <button type="button" class="swatch" data-code="b" style="--swatch:#55ffff" title="Aqua (&amp;b)" aria-label="Aqua"></button>
+            <button type="button" class="swatch" data-code="c" style="--swatch:#ff5555" title="Red (&amp;c)" aria-label="Red"></button>
+            <button type="button" class="swatch" data-code="d" style="--swatch:#ff55ff" title="Light purple (&amp;d)" aria-label="Light purple"></button>
+            <button type="button" class="swatch" data-code="e" style="--swatch:#ffff55" title="Yellow (&amp;e)" aria-label="Yellow"></button>
+            <button type="button" class="swatch" data-code="f" style="--swatch:#ffffff" title="White (&amp;f)" aria-label="White"></button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <span class="toolbar-label">Style</span>
+          <div class="styles" role="group" aria-label="Text styles">
+            <button type="button" class="style-btn" data-code="l" title="Bold (&amp;l)"><b>B</b></button>
+            <button type="button" class="style-btn" data-code="o" title="Italic (&amp;o)"><i>I</i></button>
+            <button type="button" class="style-btn" data-code="n" title="Underline (&amp;n)"><u>U</u></button>
+            <button type="button" class="style-btn" data-code="m" title="Strikethrough (&amp;m)"><s>S</s></button>
+            <button type="button" class="style-btn" data-code="k" title="Obfuscated (&amp;k)">?</button>
+            <button type="button" class="style-btn" data-code="r" title="Reset (&amp;r)">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="line" for="line1">
+        <span class="line-head">Line 1 <small id="count1"></small></span>
+        <input id="line1" type="text" maxlength="120" value="&a&lWelcome to &bMy Server" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <label class="line" for="line2">
+        <span class="line-head">Line 2 <small id="count2"></small></span>
+        <input id="line2" type="text" maxlength="120" value="&7Have fun! &fJoin us at &eplay.example.com" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <p class="tip">Click a color or style to insert its code where your cursor is. Codes start with <code>&amp;</code>.</p>
+    </section>
+
+    <section class="preview-section" aria-label="Preview">
+      <h2>Server list preview</h2>
+
+      <div class="server-entry">
+        <div class="server-icon" id="serverIcon" aria-hidden="true"></div>
+        <div class="server-text">
+          <div class="server-name" id="previewLine1"></div>
+          <div class="server-motd" id="previewLine2"></div>
+        </div>
+        <div class="server-status">
+          <span class="players">2/20</span>
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="output">
+        <label for="outputText">Line for <code>server.properties</code></label>
+        <textarea id="outputText" rows="2" readonly spellcheck="false"></textarea>
+        <button id="copyBtn" class="copy-btn" type="button">Copy motd</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
