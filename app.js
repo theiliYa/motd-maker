@@ -56,6 +56,7 @@ const previewLine1 = document.getElementById("previewLine1");
 const previewLine2 = document.getElementById("previewLine2");
 const outputText = document.getElementById("outputText");
 const copyBtn = document.getElementById("copyBtn");
+const swapBtn = document.getElementById("swapBtn");
 const toast = document.getElementById("toast");
 const toolbar = document.querySelector(".toolbar");
 
@@ -206,6 +207,14 @@ toolbar.addEventListener("click", (event) => {
   input.addEventListener("input", update);
 });
 
+function swapLines() {
+  const first = line1.value;
+  line1.value = line2.value;
+  line2.value = first;
+  update();
+}
+
 copyBtn.addEventListener("click", copyProperty);
+swapBtn.addEventListener("click", swapLines);
 
 update();

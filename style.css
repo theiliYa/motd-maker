@@ -168,6 +168,33 @@ input:focus-visible {
   border-color: transparent;
 }
 
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 12px;
+}
+
+.ghost-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  background: var(--accent-soft);
+  border-color: #c7d2fe;
+}
+
+.ghost-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .tip {
   margin: 4px 0 0;
   color: var(--muted);
