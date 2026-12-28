@@ -210,8 +210,6 @@ code {
   font-size: 0.88em;
 }
 
-/* ---------- Minecraft-style preview ---------- */
-
 .server-entry {
   display: flex;
   align-items: center;
