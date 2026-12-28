@@ -1,3 +1,8 @@
+const DEFAULTS = {
+  line1: "&a&lWelcome to &bMy Server",
+  line2: "&7Have fun! &fJoin us at &eplay.example.com",
+};
+
 const COLORS = {
   0: "#000000",
   1: "#0000aa",
@@ -57,6 +62,7 @@ const previewLine2 = document.getElementById("previewLine2");
 const outputText = document.getElementById("outputText");
 const copyBtn = document.getElementById("copyBtn");
 const swapBtn = document.getElementById("swapBtn");
+const resetBtn = document.getElementById("resetBtn");
 const toast = document.getElementById("toast");
 const toolbar = document.querySelector(".toolbar");
 
@@ -214,7 +220,16 @@ function swapLines() {
   update();
 }
 
+function resetLines() {
+  line1.value = DEFAULTS.line1;
+  line2.value = DEFAULTS.line2;
+  update();
+}
+
 copyBtn.addEventListener("click", copyProperty);
 swapBtn.addEventListener("click", swapLines);
+resetBtn.addEventListener("click", resetLines);
 
+line1.value = DEFAULTS.line1;
+line2.value = DEFAULTS.line2;
 update();
