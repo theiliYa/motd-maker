@@ -2,8 +2,6 @@
 
 A small web tool for writing Minecraft server messages (MOTD) with color codes and previewing them like the server list. Built with plain HTML, CSS and JavaScript.
 
-![Preview of MOTD Maker](./preview.png)
-
 **Live demo:** [theiliya.github.io/motd-maker](https://theiliya.github.io/motd-maker/)
 
 ## Features
